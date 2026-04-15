@@ -1,0 +1,34 @@
+# Swift
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.playground/timeline.xctimeline
+*.playground/playground.xcworkspace
+Package.resolved
+
+# Xcode (generated — regenerate with `make xcode`)
+apps/apple/Bemo.xcodeproj
+
+# Bun / Node
+node_modules/
+bun.lock
+.next/
+.turbo/
+out/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+*.xcworkspace/
+
+# Environment
+.env
+.env.local
+.env.*.local

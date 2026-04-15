@@ -1,0 +1,13 @@
+{
+  "name": "bemo",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "web:dev": "bun --filter @bemo/web dev",
+    "web:build": "bun --filter @bemo/web build",
+    "web:lint": "bun --filter @bemo/web lint",
+    "swift:build": "make build",
+    "swift:test": "make test",
+    "swift:lint": "make lint"
+  }
+}

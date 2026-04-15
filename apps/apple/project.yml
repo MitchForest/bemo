@@ -1,0 +1,49 @@
+name: Bemo
+options:
+  bundleIdPrefix: com.bemo
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.1"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: "YES"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+
+packages:
+  bemo:
+    path: ../../packages/swift
+
+targets:
+  Bemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Bemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bemo.app
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: false
+        PRODUCT_NAME: Bemo
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    dependencies:
+      - package: bemo
+        product: AppFeature
+    preBuildScripts:
+      - name: SwiftLint
+        basedOnDependencyAnalysis: false
+        shell: /bin/sh
+        script: |
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --config "${SRCROOT}/../../.swiftlint.yml"
+          else
+            echo "warning: SwiftLint not installed"
+          fi

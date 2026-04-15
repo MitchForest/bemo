@@ -1,0 +1,14 @@
+project: packages/swift
+schemes:
+  - bemo-Package
+targets:
+  - Core
+  - Models
+  - Persistence
+  - Scheduler
+  - Evaluators
+  - AIProvider
+  - SharedUI
+  - AppFeature
+retain_public: true
+verbose: false

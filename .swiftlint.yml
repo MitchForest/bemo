@@ -1,0 +1,101 @@
+included:
+  - packages/swift/Sources
+  - packages/swift/Tests
+  - apps/apple/Bemo
+
+excluded:
+  - .build
+  - DerivedData
+  - node_modules
+  - apps/web
+
+# Swift 6 + TCA: disable rules that conflict with reducer/feature patterns
+disabled_rules:
+  - closure_body_length
+  - type_body_length
+  - file_length
+  - function_body_length
+  - cyclomatic_complexity
+  - opening_brace       # conflicts with TCA Reducer body style
+
+opt_in_rules:
+  - force_unwrapping
+  - trailing_comma
+  - vertical_whitespace
+  - trailing_whitespace
+  - empty_count
+  - empty_string
+  - closure_end_indentation
+  - closure_spacing
+  - collection_alignment
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - contains_over_range_nil_comparison
+  - discouraged_assert
+  - empty_collection_literal
+  - enum_case_associated_values_count
+  - explicit_init
+  - fatal_error_message
+  - first_where
+  - flatmap_over_map_reduce
+  - identical_operands
+  - joined_default_parameter
+  - last_where
+  - modifier_order
+  - overridden_super_call
+  - prefer_self_in_static_references
+  - prefer_self_type_over_type_of_self
+  - private_action
+  - redundant_nil_coalescing
+  - redundant_type_annotation
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - yoda_condition
+
+# Errors, not warnings
+force_cast: error
+force_try: error
+force_unwrapping: error
+
+# Line length: 120 warning, 160 error
+line_length:
+  warning: 120
+  error: 160
+  ignores_comments: true
+  ignores_urls: true
+
+# Nesting
+nesting:
+  type_level: 3
+  function_level: 3
+
+# Identifier name: allow short names common in Swift (i, x, id, etc.)
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  max_length:
+    warning: 60
+    error: 80
+  excluded:
+    - i
+    - j
+    - x
+    - y
+    - id
+    - to
+
+# Custom rules
+custom_rules:
+  no_dispatch_queue:
+    name: "No DispatchQueue"
+    regex: "DispatchQueue\\."
+    message: "Use structured concurrency (async/await, TaskGroup) instead of DispatchQueue."
+    severity: error
+
+  no_unchecked_sendable:
+    name: "No @unchecked Sendable"
+    regex: "@unchecked Sendable"
+    message: "Avoid @unchecked Sendable. Make types properly Sendable or use actors."
+    severity: warning
